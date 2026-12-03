@@ -1,3 +1,4 @@
+import { toast } from "react-toastify";
 import { extractSVGColors } from "@/utils/svgUtils";
 import { parseSvgLayers, toggleLayerVisibilityInDom } from "@/utils/layerUtils";
 import { parseTransformString } from "@/utils/transformUtils";
@@ -72,7 +73,7 @@ export const handleFileUpload = (
     };
     reader.readAsText(file);
   } else {
-    alert('Please select a valid SVG file');
+    toast.error("Please choose a valid SVG file.", { toastId: "svg-upload-invalid" });
   }
 };
 
@@ -202,3 +203,4 @@ export const toggleLayerVisibilityWrapper = (
   // Persist
   localStorage.setItem("editorSvgContent", updatedSVG);
 };
+

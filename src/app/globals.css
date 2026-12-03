@@ -145,3 +145,9 @@
 .studio-help-close { display: grid; place-items: center; width: 36px; height: 36px; flex: 0 0 36px; padding: 0; line-height: 0; }
 .studio-help-close svg { display: block; width: 16px; height: 16px; }
 .editor-header .studio-help-close svg { color: #59647a; }
+.Toastify__toast-container { z-index: 10000 !important; }
+.Toastify__toast { border-radius: 14px !important; font-family: 'Plus Jakarta Sans', sans-serif !important; box-shadow: 0 12px 34px rgb(23 35 56 / 16%) !important; }
+.Toastify__toast--warning { border-left: 4px solid #7058e8; background: #fff; color: #26334a; }
+.Toastify__toast--error { border-left: 4px solid #e26d7a; background: #fff; color: #26334a; }
+.Toastify__progress-bar--warning { background: #7058e8; }
+.Toastify__toast-icon--warning svg { fill: #7058e8; }

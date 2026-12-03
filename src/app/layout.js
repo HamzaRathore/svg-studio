@@ -1,4 +1,6 @@
 import "./globals.css";
+import "react-toastify/dist/ReactToastify.css";
+import { ToastContainer } from "react-toastify";
 import { LogoProvider } from "@/contexts/LogoContext";
 import { Plus_Jakarta_Sans } from "next/font/google";
 
@@ -20,10 +22,13 @@ export default function RootLayout({ children }) {
         <LogoProvider>
           {children}
         </LogoProvider>
+        <ToastContainer position="top-right" autoClose={3500} newestOnTop closeOnClick pauseOnFocusLoss draggable theme="light" />
       </body>
     </html>
   );
 }
+
+
 
 
 

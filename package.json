@@ -14,7 +14,8 @@
     "mongoose": "^8.9.5",
     "next": "16.1.1",
     "react": "19.2.3",
-    "react-dom": "19.2.3"
+    "react-dom": "19.2.3",
+    "react-toastify": "^11.2.0"
   },
   "optionalDependencies": {
     "jspdf": "^2.5.1",

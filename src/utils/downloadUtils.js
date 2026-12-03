@@ -1,3 +1,4 @@
+import { toast } from "react-toastify";
 import { applyTransformationsToSVG } from './svgUtils';
 import { jsPDF } from 'jspdf';
 import svg2pdf from 'svg2pdf.js';
@@ -49,7 +50,7 @@ export const downloadPNG = (svgContent, transform, dimensions, logoData) => {
 
   img.onerror = () => {
     console.error("Error loading SVG for PNG conversion");
-    alert("Error converting to PNG. Please try again.");
+    toast.error("Could not convert this SVG to PNG. Please try again.", { toastId: "png-export-error" });
     URL.revokeObjectURL(url);
   };
 
@@ -73,7 +74,7 @@ export const downloadPDF = async (svgContent, transform, dimensions, logoData) =
     pdf.save(`${logoData?.name || "logo"}.pdf`);
   } catch (err) {
     console.error("PDF export error:", err);
-    alert("Failed to generate PDF. You can try downloading SVG instead.");
+    toast.error("Could not create the PDF. Try exporting as SVG instead.", { toastId: "pdf-export-error" });
   }
 };
 
@@ -82,7 +83,7 @@ export const downloadPDF = async (svgContent, transform, dimensions, logoData) =
 
 export const downloadAsset = async (selectedFormat, svgContent, transform, dimensions, logoData, isUploadMode) => {
   if (!selectedFormat) {
-    alert("Please select a format first");
+    toast.warning("Choose a format before downloading your artwork.", { toastId: "export-format-required" });
     return;
   }
 
